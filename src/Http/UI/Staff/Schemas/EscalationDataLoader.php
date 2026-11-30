@@ -10,16 +10,14 @@ class EscalationDataLoader
 {
     public function load(): array
     {
-        $file = Storage::disk('local')->get('feed/escalation.json');
+        $disk = Storage::disk('local');
+        $path = 'feed/escalation.json';
 
-        if (! file_exists($file)) {
+        if (! $disk->exists($path)) {
             return [];
         }
 
-        return json_decode(
-            file_get_contents($file),
-            true
-        ) ?? [];
+        return $disk->json($path) ?? [];
     }
 
     public function get(string $category): array
