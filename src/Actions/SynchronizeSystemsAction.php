@@ -32,25 +32,22 @@ class SynchronizeSystemsAction
             )
         )
             ->groupBy('url_origin')
-            ->map(function ($items, string $origin): array {
+            ->map(fn ($items, string $origin): array => [
+                'url_origin' => $origin,
 
-                return [
-                    'url_origin' => $origin,
+                'name' => $items->first()['name'],
 
-                    'name' => $items->first()['name'],
+                'description' => $items->first()['description'],
 
-                    'description' => $items->first()['description'],
+                'count' => $items->sum('count'),
 
-                    'count' => $items->sum('count'),
-
-                    'versionable_types' => $items
-                        ->pluck('versionable_type')
-                        ->unique()
-                        ->sort()
-                        ->values()
-                        ->all(),
-                ];
-            });
+                'versionable_types' => $items
+                    ->pluck('versionable_type')
+                    ->unique()
+                    ->sort()
+                    ->values()
+                    ->all(),
+            ]);
 
         $existingByOrigin = collect($systems)
             ->filter(

@@ -26,10 +26,9 @@ class MenusTable
                     ->searchable(),
                 TextColumn::make('currentVersion')
                     ->label('Current Version')
-                    ->getStateUsing(function ($record) {
+                    ->getStateUsing(
                         // This safely checks your trait method and extracts the column you want
-                        return $record->currentVersion()?->version ?? '-';
-                    }),
+                        fn ($record) => $record->currentVersion()?->version ?? '-'),
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('description')

@@ -17,10 +17,9 @@ abstract class BaseEscalationChannel
             ->modalWidth('sm')
             ->modalSubmitAction(false)
             ->modalCancelActionLabel('Close')
-            ->modalContent(function () use ($value): HtmlString {
+            ->modalContent(
                 // Safely grab the URL value from your loop context
-
-                return new HtmlString('
+                fn (): HtmlString => new HtmlString('
                     <div class="flex flex-col items-center justify-center p-6 text-center">
                         <div class="p-3 bg-white rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
                             <img 
@@ -33,7 +32,6 @@ abstract class BaseEscalationChannel
                             '.e($value).'
                         </p>
                     </div>
-                ');
-            });
+                '));
     }
 }

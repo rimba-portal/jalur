@@ -51,9 +51,7 @@ class TerminologyPage extends Page implements HasTable
 
                 // 1. Filter JSON records if a specific horizontal tab is selected
                 if ($this->activeTab !== 'all') {
-                    $records = $records->filter(function (array $record): bool {
-                        return ($record['category'] ?? '') === $this->activeTab;
-                    });
+                    $records = $records->filter(fn (array $record): bool => ($record['category'] ?? '') === $this->activeTab);
                 }
 
                 // 2. Filter records dynamically when typing into the Search box
