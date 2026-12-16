@@ -32,7 +32,7 @@ class ManageSystemsPage extends Page implements HasTable
     protected string $view = 'bites::manage-systems';
 
     protected static string|UnitEnum|null $navigationGroup =
-        'Systems';
+        'System';
 
     protected static string|BackedEnum|null $navigationIcon =
         'heroicon-o-server-stack';
