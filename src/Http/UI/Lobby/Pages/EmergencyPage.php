@@ -18,7 +18,7 @@ class EmergencyPage extends Page implements HasSchemas
 
     protected static string|BackedEnum|null $navigationIcon = 'bites-l-emergency';
 
-    protected static ?string $navigationLabel = 'Emergency';
+    protected static ?string $navigationLabel = 'Safety';
 
     protected static ?int $navigationSort = 4;
 
